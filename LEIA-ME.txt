@@ -1,0 +1,20 @@
+KIBARATO - LOJA + PAINEL ADMINISTRATIVO
+
+Arquivos:
+- index.html: loja dos clientes
+- admin/index.html: painel da proprietária
+- supabase-config.js: URL e chave anon/public do projeto
+- supabase-schema.sql: banco, permissões e bucket de imagens
+
+Configuração inicial:
+1. Crie um projeto gratuito em https://supabase.com.
+2. Em Project Settings > API, copie Project URL e anon/public key.
+3. Preencha essas informações em supabase-config.js.
+4. No Supabase > SQL Editor, execute supabase-schema.sql.
+5. Em Authentication > Users, crie o usuário da proprietária (e-mail e senha).
+6. Publique a pasta inteira no GitHub Pages.
+7. Loja: endereço do GitHub Pages. Painel: endereço do GitHub Pages/admin/.
+
+A chave anon/public é própria para uso no navegador. NUNCA coloque service_role no site.
+O GitHub Pages hospeda o site; o Supabase guarda produtos e fotos.
+Cadastre os preços reais antes de divulgar. Os produtos já existentes no HTML são exemplos.

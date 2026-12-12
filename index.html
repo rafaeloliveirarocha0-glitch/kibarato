@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibarato Mercadinho | Ofertas e economia</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+<style>
+:root{--navy:#063b78;--blue:#0754a5;--orange:#f58220;--yellow:#ffd323;--ink:#172536;--muted:#687789;--bg:#f3f5f8;--line:#e5e9ef;--green:#168448}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.topline{background:#052d5b;color:white;font-size:12px}.topinner{max-width:1240px;margin:auto;padding:9px 20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.topinner span{opacity:.95}
+header{background:var(--blue);color:white;box-shadow:0 3px 10px #102b4b22}.head{max-width:1240px;margin:auto;padding:18px 20px;display:grid;grid-template-columns:220px minmax(220px,1fr) auto;gap:22px;align-items:center}
+.brand{font-size:32px;line-height:.85;font-weight:1000;letter-spacing:-1.7px;color:white}.brand em{font-style:normal;color:var(--yellow)}.brand small{display:block;font-size:10px;letter-spacing:4px;margin:7px 0 0 3px;font-weight:700}
+.search{display:flex;background:white;border-radius:7px;overflow:hidden;height:48px}.search input{border:0;outline:0;padding:0 17px;flex:1;min-width:0;color:#26384b}.search button{border:0;background:var(--yellow);color:#172536;padding:0 22px;font-size:20px;font-weight:bold}
+.headactions{display:flex;align-items:center;gap:18px}.location{font-size:12px;line-height:1.35;max-width:145px}.location b{display:block;font-size:13px}.cartbtn{border:1px solid #ffffff80;background:#064487;color:white;border-radius:7px;padding:11px 15px;font-weight:bold;white-space:nowrap}.cartbtn strong{background:var(--yellow);color:#18283a;border-radius:20px;padding:3px 7px;margin-left:5px}
+.nav{background:#fff;border-bottom:1px solid var(--line)}.navin{max-width:1240px;margin:auto;display:flex;align-items:center;gap:0;padding:0 20px;overflow:auto}.navin button{border:0;background:white;color:#26384b;padding:15px 16px;white-space:nowrap;font-weight:700;border-bottom:3px solid transparent}.navin button:hover,.navin button.active{color:var(--blue);border-color:var(--orange)}
+main{max-width:1240px;margin:auto;padding:22px 20px 50px}
+.hero{min-height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(105deg,#ffcf19 0%,#ffdf54 58%,#ffb32b 100%);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:35px 5%;position:relative}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:35px solid #fff5;border-radius:50%;right:8%;top:-70px}
+.herotxt{position:relative;z-index:1;max-width:580px}.eyebrow{font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:12px;color:#644000}.hero h1{font-size:clamp(34px,5vw,58px);line-height:.98;letter-spacing:-2px;margin:12px 0;color:#092f5d;font-weight:1000}.hero p{font-size:17px;margin:0 0 20px;color:#49350b}.hero a{display:inline-block;background:var(--navy);color:white;border-radius:5px;padding:13px 20px;font-weight:800}.heroart{z-index:1;text-align:center;font-size:clamp(80px,12vw,145px);filter:drop-shadow(0 10px 5px #7d4a2630)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.quick div{background:white;border:1px solid var(--line);border-radius:8px;padding:15px;display:flex;gap:12px;align-items:center}.quick i{font-style:normal;font-size:25px}.quick b{display:block;font-size:14px}.quick small{color:var(--muted);font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.sectionhead h2{margin:0;color:#12375e;font-size:24px;letter-spacing:-.5px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{background:#fff0df;color:#b95a08;font-size:11px;font-weight:900;padding:6px 9px;border-radius:4px;text-transform:uppercase}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.product{background:white;border:1px solid var(--line);border-radius:9px;padding:13px;display:flex;flex-direction:column;min-width:0;transition:.18s;position:relative}.product:hover{box-shadow:0 7px 22px #17365a16;transform:translateY(-2px)}.productpic{height:125px;display:grid;place-items:center;background:#f8fafc;border-radius:6px;font-size:65px;margin-bottom:12px}.discount{position:absolute;top:20px;left:20px;background:#e52c2c;color:white;border-radius:3px;padding:5px 7px;font-size:11px;font-weight:900}.pname{font-weight:700;font-size:14px;min-height:36px;line-height:1.3}.old{color:#8a95a2;text-decoration:line-through;font-size:12px;margin-top:8px;min-height:15px}.price{font-size:24px;color:#123e70;font-weight:900;margin:2px 0 10px;letter-spacing:-.7px}.price small{font-size:12px;letter-spacing:0}.add{margin-top:auto;border:0;background:var(--orange);color:#fff;border-radius:5px;padding:11px 8px;font-weight:800}.add:hover{background:#df6e10}.empty{grid-column:1/-1;background:white;border-radius:8px;padding:28px;text-align:center;color:var(--muted)}
+
+footer{background:#062e5c;color:white;padding:30px 20px}.foot{max-width:1240px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.foot h3{margin:0 0 10px;color:var(--yellow)}.foot p,.foot a{font-size:13px;line-height:1.8;color:#e2ebf5}.copy{max-width:1240px;margin:22px auto 0;border-top:1px solid #ffffff30;padding-top:15px;color:#bdcde0;font-size:12px}
+dialog{border:0;border-radius:12px;padding:0;width:min(510px,94vw);box-shadow:0 20px 70px #071c3480}dialog::backdrop{background:#071a31a8}.carthead{padding:18px 20px;background:var(--blue);color:white;display:flex;justify-content:space-between;align-items:center}.carthead h2{margin:0}.x{background:transparent;color:white;border:0;font-size:25px}.cartbody{padding:20px}.cartline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.qty button{border:1px solid var(--line);background:#f5f7fa;border-radius:4px;padding:5px 9px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:20px 0}.checkout{width:100%;padding:14px;border:0;border-radius:6px;background:#168448;color:white;font-weight:900}.back{width:100%;padding:11px;border:0;background:white;color:#345;border-radius:6px;margin-top:7px}
+
+.cat-trigger{background:#f58220!important;color:white!important;font-size:12px!important;font-weight:900;white-space:nowrap;padding:0 15px!important}
+.drawer-shade{position:fixed;inset:0;background:#071a31a8;z-index:30;opacity:0;visibility:hidden;transition:.2s}
+.drawer{position:fixed;z-index:31;left:0;top:0;bottom:0;width:min(760px,94vw);background:#fff;transform:translateX(-105%);transition:.25s;box-shadow:10px 0 35px #001b3d30;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}.drawer-shade.open{opacity:1;visibility:visible}
+.drawer-head{background:#0754a5;color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}.drawer-head b{font-size:20px}.drawer-head small{display:block;color:#d9e9fa;margin-top:4px}.drawer-head button{border:0;background:transparent;color:white;font-size:30px}
+.drawer-content{display:grid;grid-template-columns:235px 1fr;min-height:0;flex:1}.drawer-cats{overflow:auto;border-right:1px solid #e5e9ef;padding:10px}.drawer-cats button{display:block;width:100%;text-align:left;padding:13px 12px;border:0;border-radius:5px;background:#fff;color:#26384b;font-weight:700}.drawer-cats button.selected,.drawer-cats button:hover{background:#fff2e7;color:#c85e0b}.drawer-detail{padding:22px;overflow:auto}.drawer-detail h3{margin:0 0 15px;color:#12375e;font-size:21px}.subgroup{margin:18px 0}.subgroup h4{margin:0 0 9px;color:#657486;font-size:12px;text-transform:uppercase;letter-spacing:1px}.subitems,.brand-list{display:flex;flex-wrap:wrap;gap:8px}.subitems button,.brand-chip{border:1px solid #e5e9ef;background:#fff;border-radius:5px;padding:9px 12px;color:#24415f}.brand-chip{background:#f4f7fa;font-size:12px;font-weight:800}
+.category-banners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category-banner{height:235px;position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(140deg,#ed3d0c,#ff7620);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.category-banner img{width:100%;height:100%;object-fit:contain;padding:10px 10px 48px}.category-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#b93208 0%,#c8420c00 65%);pointer-events:none}
+.category-banner h3{position:absolute;z-index:1;bottom:52px;left:8px;right:8px;margin:0;color:white;font-size:clamp(16px,2vw,22px);font-weight:1000;text-shadow:0 2px 4px #6e260c}
+.category-banner button{position:absolute;z-index:2;bottom:13px;left:50%;transform:translateX(-50%);background:#fff7d5;color:#d44a0a;border:0;border-radius:25px;padding:9px 24px;font-size:12px;font-weight:1000;white-space:nowrap}
+.brandname{display:block;color:#7c8996;font-size:11px;font-weight:700;margin-top:4px}
+@media(max-width:900px){.category-banners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.category-banners{grid-template-columns:1fr 1fr;gap:8px}.category-banner{height:175px}.drawer-content{grid-template-columns:135px 1fr}.drawer-detail{padding:14px}.drawer-cats{padding:6px}.drawer-cats button{font-size:12px;padding:11px 8px}}
+
+@media(max-width:900px){.head{grid-template-columns:180px 1fr;gap:12px}.headactions{grid-column:1/-1;justify-content:space-between}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categorytiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.topinner{justify-content:center;text-align:center}.head{grid-template-columns:1fr auto;padding:14px}.brand{font-size:27px}.search{grid-column:1/-1;grid-row:2}.headactions{grid-column:1/-1;grid-row:3}.location{max-width:none}.navin{padding:0 8px}.navin button{padding:13px 12px;font-size:13px}main{padding:14px 12px 35px}.hero{grid-template-columns:1fr;min-height:240px;padding:26px 22px}.heroart{position:absolute;right:0;bottom:0;opacity:.22;font-size:120px}.hero h1{font-size:39px}.hero p{font-size:14px;max-width:260px}.quick{grid-template-columns:1fr;gap:8px;margin:12px 0 24px}.quick div{padding:11px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:9px}.productpic{height:105px;font-size:54px}.price{font-size:21px}.sectionhead h2{font-size:20px}.foot{grid-template-columns:1fr;gap:15px}}
+
+.category-page{background:#fff;padding:12px 0 35px;min-height:65vh}.crumb{font-size:12px;color:#687789;margin:8px 0 20px}.crumb a{color:#345d83}.category-page>h2{font-size:22px;margin:0 0 24px;color:#172536}.listing-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px}.filters{border-right:1px solid #e5e9ef;padding-right:18px}.filter-group{border-bottom:1px solid #e5e9ef;padding:0 0 15px;margin-bottom:15px}.filter-group h3{font-size:14px;color:#e56c35;margin:0 0 12px}.filter-group label{display:flex;align-items:center;gap:8px;font-size:12px;margin:9px 0;color:#26384b;cursor:pointer}.filter-group input{accent-color:#f58220}.listing-count{font-size:13px;margin:8px 0 18px;color:#45576a}.listing-products{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.listing-products .product{border:0;border-bottom:1px solid #e7ebef;border-radius:0;box-shadow:none}.listing-products .productpic{height:155px;background:white}.listing-products .add{background:#f56b32}.listing-products .add:hover{background:#d9511e}
+@media(max-width:850px){.listing-products{grid-template-columns:repeat(3,minmax(0,1fr))}.listing-layout{grid-template-columns:190px minmax(0,1fr);gap:15px}}
+@media(max-width:580px){.listing-layout{grid-template-columns:1fr}.filters{border:1px solid #e5e9ef;border-radius:8px;padding:12px}.filter-group{margin-bottom:10px}.listing-products{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-products .productpic{height:115px}.category-page{padding:10px 0}}
+</style></head>
+<body>
+<div class="topline"><div class="topinner"><span>📍 Kibarato Mercadinho · Centro</span><span>Ofertas e economia pertinho de você</span><span>📲 (74) 99983-7964</span></div></div>
+<header><div class="head">
+<a class="brand" href="#">ki<em>barato</em><small>MERCADINHO</small></a>
+<div class="search"><button class="cat-trigger" id="openCategories">☰ CATEGORIAS</button><input id="q" type="search" placeholder="O que você está procurando?"><button aria-label="Buscar" onclick="render()">⌕</button></div>
+<div class="headactions"><div class="location">📍 <b>Atendimento local</b>Rua Tanque da Nação, Centro</div><button class="cartbtn" id="openCart">🛒 Meu carrinho <strong id="count">0</strong></button></div>
+</div></header>
+<nav class="nav"><div class="navin" id="cats"></div></nav>
+<div class="drawer-shade" id="shade"></div><aside class="drawer" id="drawer"><div class="drawer-head"><div><b>Explore o Kibarato</b><small>Categorias, subcategorias e marcas</small></div><button id="closeCategories">×</button></div><div class="drawer-content"><div class="drawer-cats" id="drawerCats"></div><div class="drawer-detail" id="drawerDetail"><h3>Escolha uma categoria</h3><p>Veja as seções e marcas disponíveis.</p></div></div></aside>
+<main>
+<section class="hero"><div class="herotxt"><div class="eyebrow">Preço baixo é aqui</div><h1>Economia de verdade para sua casa!</h1><p>Encontre ofertas, abasteça sua despensa e aproveite os preços do Kibarato.</p><a href="#ofertas">VER OFERTAS DA SEMANA →</a></div><div class="heroart">🛒</div></section>
+<div class="quick"><div><i>🏷️</i><span><b>Ofertas especiais</b><small>Preços para economizar no dia a dia</small></span></div><div><i>🛍️</i><span><b>Praticidade na compra</b><small>Monte seu carrinho por aqui</small></span></div><div><i>📲</i><span><b>Pedido pelo WhatsApp</b><small>Fale diretamente com a nossa equipe</small></span></div></div>
+<section id="ofertas"><div class="sectionhead"><div><h2>🔥 Ofertas da semana</h2><p>Confira os produtos selecionados com preço especial.</p></div><span class="tag">Economize mais</span></div><div class="products" id="offers"></div></section>
+<section><div class="sectionhead"><div><h2>Compre por categoria</h2><p>Encontre o que precisa com facilidade.</p></div></div><div class="category-banners" id="tiles"></div></section>
+<section id="catalog"><div class="sectionhead"><div><h2 id="catalogTitle">Todos os produtos</h2><p>Variedade e economia para sua rotina.</p></div></div><div class="products" id="all"></div></section>
+<section id="categoryPage" class="category-page" hidden>
+ <div class="crumb"><a href="#" onclick="goHome();return false">⌂ Início</a>　›　<span id="crumbCat">Mercearia</span>　›　<b id="crumbSub">Massas</b></div>
+ <h2 id="pageTitle">Massas</h2>
+ <div class="listing-layout">
+  <aside class="filters">
+   <div class="filter-group"><h3>Categoria</h3><div id="filterCats"></div></div>
+   <div class="filter-group"><h3>Subcategoria</h3><div id="filterSubs"></div></div>
+   <div class="filter-group"><h3>Marca</h3><div id="filterBrands"></div></div>
+  </aside>
+  <div class="listing-main"><div class="listing-count"><b id="resultCount">0</b> produtos encontrados</div><div class="products listing-products" id="categoryProducts"></div></div>
+ </div>
+</section>
+</main>
+<footer><div class="foot"><div><h3 class="brand">ki<em>barato</em></h3><p>Seu mercadinho de confiança, com praticidade e economia para o dia a dia.</p></div><div><h3>Encontre a gente</h3><p>Rua Tanque da Nação, Centro</p><p>WhatsApp: (74) 99983-7964</p></div><div><h3>Redes sociais</h3><p>Instagram: @_kibaratomercadinho</p><p>Fale com a gente pelo WhatsApp.</p></div></div><div class="copy">© Kibarato Mercadinho · Preços e disponibilidade sujeitos a confirmação na loja.</div></footer>
+<dialog id="cart"><div class="carthead"><h2>Seu carrinho</h2><button class="x" id="closeCart">×</button></div><div class="cartbody"><div id="lines"></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><button class="checkout" id="checkout">FINALIZAR PEDIDO PELO WHATSAPP</button><button class="back" id="back">Continuar comprando</button></div></dialog>
+<script>
+let products=[
+["Arroz 5 kg","Mercearia","🍚",24.90,29.90],["Feijão carioca 1 kg","Mercearia","🫘",6.99,8.49],["Macarrão 500 g","Mercearia","🍝",3.49],["Óleo de soja 900 ml","Mercearia","🌻",7.29,8.99],["Café 250 g","Mercearia","☕",13.90,16.50],["Refrigerante 2 L","Bebidas","🥤",7.99,9.99],["Suco 1 L","Bebidas","🧃",5.49],["Água mineral 1,5 L","Bebidas","💧",2.50],["Leite 1 L","Frios e leites","🥛",4.79,5.99],["Queijo 400 g","Frios e leites","🧀",18.90],["Sabão em pó 800 g","Limpeza","🧺",9.90,12.90],["Detergente 500 ml","Limpeza","🧽",2.29],["Papel higiênico 12 un","Higiene","🧻",14.90,18.90],["Sabonete","Higiene","🧼",1.99],["Banana kg","Hortifrúti","🍌",4.99,6.49],["Tomate kg","Hortifrúti","🍅",7.49],["Panetone 400 g","Natal","🎄",15.90,21.90],["Chocolate 90 g","Natal","🍫",5.99,7.49]
+].map((p,id)=>({id,n:p[0],c:p[1],e:p[2],v:p[3],a:p[4]||0}));
+const cats=[...new Set(products.map(p=>p.c))],cart={};let active='',activeSub='',activeBrand='';const $=id=>document.getElementById(id);
+const brandMap={"Arroz 5 kg":"Tio João","Feijão carioca 1 kg":"Kicaldo","Macarrão 500 g":"Dona Benta","Óleo de soja 900 ml":"Liza","Café 250 g":"Pilão","Refrigerante 2 L":"Coca-Cola","Suco 1 L":"Del Valle","Água mineral 1,5 L":"Crystal","Leite 1 L":"Italac","Queijo 400 g":"Itambé","Sabão em pó 800 g":"OMO","Detergente 500 ml":"Ypê","Papel higiênico 12 un":"Neve","Sabonete":"Dove","Banana kg":"Seleção Kibarato","Tomate kg":"Seleção Kibarato","Panetone 400 g":"Bauducco","Chocolate 90 g":"Lacta"};
+const subMap={"Arroz 5 kg":"Arroz e grãos","Feijão carioca 1 kg":"Arroz e grãos","Macarrão 500 g":"Massas","Óleo de soja 900 ml":"Óleos e azeites","Café 250 g":"Cafés","Refrigerante 2 L":"Refrigerantes","Suco 1 L":"Sucos","Água mineral 1,5 L":"Águas","Leite 1 L":"Leites","Queijo 400 g":"Queijos","Sabão em pó 800 g":"Lavanderia","Detergente 500 ml":"Limpeza de cozinha","Papel higiênico 12 un":"Papel e descartáveis","Sabonete":"Cuidados pessoais","Banana kg":"Frutas","Tomate kg":"Legumes","Panetone 400 g":"Panetones","Chocolate 90 g":"Chocolates"};
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const discount=p=>p.a?Math.round((1-p.v/p.a)*100):0;
+function card(p){return `<article class="product">${p.a?`<span class="discount">-${discount(p)}%</span>`:''}<div class="productpic">${p.image_url?`<img src="${p.image_url}" alt="${p.n}" style="width:100%;height:100%;object-fit:contain">`:p.e}</div><div class="pname">${p.n}</div><small class="brandname">${p.brand||brandMap[p.n]||""}</small><div class="old">${p.a?money(p.a):'&nbsp;'}</div><div class="price"><small>R$</small> ${p.v.toFixed(2).replace('.',',').split(',')[0]}<small>,${p.v.toFixed(2).split('.')[1]}</small></div><button class="add" onclick="add(${p.id})">ADICIONAR</button></article>`}
+
+const subcats={"Mercearia":["Arroz e grãos","Massas","Óleos e azeites","Cafés","Açúcar e farinhas","Biscoitos e cereais","Molhos e condimentos"],"Bebidas":["Refrigerantes","Sucos","Águas","Chás"],"Frios e leites":["Leites","Queijos","Iogurtes","Manteigas"],"Limpeza":["Lavanderia","Limpeza de cozinha","Desinfetantes"],"Higiene":["Papel e descartáveis","Cuidados pessoais","Cabelos","Higiene bucal"],"Hortifrúti":["Frutas","Legumes","Verduras"],"Natal":["Panetones","Chocolates","Confeitaria"]};
+const brands={"Mercearia":["Tio João","Camil","Kicaldo","Dona Benta","Adria","Vitarella","Liza","Soya","Pilão","3 Corações","Melitta","União","Yoki","Quero"],"Bebidas":["Coca-Cola","Fanta","Sprite","Del Valle","Crystal","Schweppes","Guaraná Antarctica"],"Frios e leites":["Italac","Itambé","Piracanjuba","Nestlé","Ninho","Mococa","Danone"],"Limpeza":["OMO","Ypê","Veja","Minuano","Brilhante","Downy","Limpol"],"Higiene":["Neve","Personal","Dove","Palmolive","Colgate","Oral-B","Sorriso"],"Hortifrúti":["Seleção Kibarato"],"Natal":["Bauducco","Lacta","Garoto","Nestlé","Dori","Arcor"]};
+function openDrawer(){$('drawer').classList.add('open');$('shade').classList.add('open')}
+function closeDrawer(){$('drawer').classList.remove('open');$('shade').classList.remove('open')}
+function showDrawerCategory(c){
+ document.querySelectorAll('.drawer-cats button').forEach(b=>b.classList.toggle('selected',b.dataset.category===c));
+ $('drawerDetail').innerHTML=`<h3>${c}</h3><div class="subgroup"><h4>Subcategorias</h4><div class="subitems">${(subcats[c]||[]).map(x=>`<button onclick="choose('${c}','${x}')">${x}</button>`).join('')}</div></div><div class="subgroup"><h4>Marcas</h4><div class="brand-list">${(brands[c]||[]).map(x=>`<button class="brand-chip" onclick="chooseBrand('${c}','${x}')">${x}</button>`).join('')}</div></div><div class="subgroup"><div class="subitems"><button onclick="choose('${c}')">Ver todos de ${c}</button></div></div>`;
+}
+$('drawerCats').innerHTML=cats.map(c=>`<button data-category="${c}" onclick="showDrawerCategory('${c}')">${c}　›</button>`).join('');
+$('openCategories').onclick=openDrawer;$('closeCategories').onclick=closeDrawer;$('shade').onclick=closeDrawer;
+function render(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ document.getElementById('cats').innerHTML=`<button class="${!active?'active':''}" onclick="choose('')">Todas as categorias</button>`+cats.map(c=>`<button class="${active===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join('');
+ const filtered=products.filter(p=>(!active||p.c===active)&&(!activeSub||(p.subcategory||subMap[p.n])===activeSub)&&(!activeBrand||(p.brand||brandMap[p.n])===activeBrand)&&(p.n+' '+(brandMap[p.n]||'')).toLowerCase().includes(q));
+ document.getElementById('catalogTitle').textContent=q?'Resultado da busca':activeBrand||activeSub||active||'Todos os produtos';
+ document.getElementById('all').innerHTML=filtered.length?filtered.map(card).join(''):'<div class="empty">Nenhum produto encontrado. Tente outra busca.</div>';
+ document.getElementById('offers').innerHTML=products.filter(p=>p.a).slice(0,10).map(card).join('');
+ document.getElementById('tiles').innerHTML=[
+['Mercearia','MERCEARIA E MASSAS','https://down-br.img.susercontent.com/file/br-11134201-7qukw-leql3s17sqs277'],
+['Natal','PANETONES E CHOCOLATES','https://w7.pngwing.com/pngs/360/348/png-transparent-bonbon-ferrero-rocher-chocolate-bar-bis-chocolate-food-business-bonbon.png'],
+['Bebidas','BEBIDAS E REFRIGERANTES','https://static.paodeacucar.com/img/uploads/1/972/24289972.jpg'],
+['Frios e leites','LEITES E LATICÍNIOS','https://painel.pontualdistribuidorapr.com.br/uploads/portfolio/8823426_CestsP.png'],
+['Mercearia','CONDIMENTOS E ENLATADOS','https://p2.trrsf.com/image/fget/cf/940/0/images.terra.com/2023/07/02/banner-produtos-mobile-1iesq9s8ra8mo.png'],
+['Limpeza','LIMPEZA E HIGIENE','https://painel.pontualdistribuidorapr.com.br/uploads/portfolio/8823426_CestsP.png']
+].map(([c,t,img])=>`<div class="category-banner"><img src="${img}" alt="Embalagens de marcas conhecidas" loading="lazy"><h3>${t}</h3><button onclick="choose('${c}')">EU QUERO</button></div>`).join('');
+}
+function choose(c,sub=''){active=c;activeSub=sub;activeBrand='';if(typeof closeDrawer==='function')closeDrawer();openCategoryPage(c,sub);}
+function chooseBrand(c,b){active=c;activeSub='';activeBrand=b;if(typeof closeDrawer==='function')closeDrawer();openCategoryPage(c,'',b);}
+function goHome(){document.getElementById('categoryPage').hidden=true;document.querySelectorAll('main>section:not(#categoryPage),main>.quick').forEach(x=>x.hidden=false);window.scrollTo({top:0,behavior:'smooth'});}
+function openCategoryPage(c,sub='',brand=''){
+ document.querySelectorAll('main>section:not(#categoryPage),main>.quick').forEach(x=>x.hidden=true);
+ const page=document.getElementById('categoryPage');page.hidden=false;
+ document.getElementById('crumbCat').textContent=c||'Todos os produtos';
+ document.getElementById('crumbSub').textContent=brand||sub||c||'Produtos';
+ document.getElementById('pageTitle').textContent=brand||sub||c||'Todos os produtos';
+ const catChecks=cats.map(x=>`<label><input type="checkbox" ${x===c?'checked':''} onchange="choose('${x}')"> ${x}</label>`).join('');
+ document.getElementById('filterCats').innerHTML=catChecks;
+ const subs=[...new Set(products.filter(p=>!c||p.c===c).map(p=>p.subcategory||subMap[p.n]).filter(Boolean))];
+ document.getElementById('filterSubs').innerHTML=subs.map(x=>`<label><input type="checkbox" ${x===sub?'checked':''} onchange="choose('${c}','${x}')"> ${x}</label>`).join('');
+ const bs=[...new Set(products.filter(p=>!c||p.c===c).map(p=>p.brand||brandMap[p.n]).filter(Boolean))];
+ document.getElementById('filterBrands').innerHTML=bs.map(x=>`<label><input type="checkbox" ${x===brand?'checked':''} onchange="chooseBrand('${c}','${x}')"> ${x}</label>`).join('');
+ const filtered=products.filter(p=>(!c||p.c===c)&&(!sub||subMap[p.n]===sub)&&(!brand||brandMap[p.n]===brand));
+ document.getElementById('resultCount').textContent=filtered.length;
+ document.getElementById('categoryProducts').innerHTML=filtered.length?filtered.map(card).join(''):'<div class="empty">Nenhum produto cadastrado nesta seleção ainda.</div>';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function add(id){cart[id]=(cart[id]||0)+1;draw()}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];draw()}
+function draw(){
+ const items=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById('count').textContent=items.reduce((s,[id,q])=>s+q,0);
+ document.getElementById('lines').innerHTML=items.length?items.map(([id,q])=>`<div class="cartline"><span>${products[id].n}<br><b>${money(products[id].v*q)}</b></span><span class="qty"><button onclick="change(${id},-1)">−</button> ${q} <button onclick="change(${id},1)">+</button></span></div>`).join(''):'<p>Seu carrinho está vazio.</p>';
+ document.getElementById('total').textContent=money(items.reduce((s,[id,q])=>s+products[id].v*q,0));
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('openCart').onclick=()=>{draw();document.getElementById('cart').showModal()};
+document.getElementById('closeCart').onclick=document.getElementById('back').onclick=()=>document.getElementById('cart').close();
+document.getElementById('checkout').onclick=()=>{
+ const items=Object.entries(cart).filter(([id,q])=>q>0);if(!items.length){alert('Adicione produtos ao carrinho primeiro.');return}
+ const total=items.reduce((s,[id,q])=>s+products[id].v*q,0);
+ const msg='Olá! Gostaria de fazer este pedido no Kibarato Mercadinho:%0A%0A'+items.map(([id,q])=>`${q}x ${products[id].n} - ${money(products[id].v*q)}`).join('%0A')+`%0A%0ATotal: ${money(total)}`;
+ window.open('https://wa.me/5574999837964?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank');
+};
+async function loadStoreProducts(){
+ try{
+  if(!window.KIBARATO_SUPABASE_URL || !window.KIBARATO_SUPABASE_ANON_KEY) return;
+  const client=window.supabase.createClient(window.KIBARATO_SUPABASE_URL,window.KIBARATO_SUPABASE_ANON_KEY);
+  const {data,error}=await client.from('products').select('*').eq('active',true).order('name');
+  if(error) throw error;
+  if(data && data.length){products=data.map((x,id)=>({id,n:x.name,c:x.category,e:'🛒',v:Number(x.price),a:Number(x.old_price||0),brand:x.brand||'',subcategory:x.subcategory||'',image_url:x.image_url||''}));render();draw();}
+ }catch(err){console.warn('Catálogo online indisponível:',err.message)}
+}
+render();draw();loadStoreProducts();
+</script></body></html>
